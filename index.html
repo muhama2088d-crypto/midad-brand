@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+<title>مكتبة مداد</title>
+<meta name="claude:search" content="مكتبة خدمات إدارية وطباعة بالعربية. يبحث الزائر في نماذج الطلبات ويملؤها وينسخها، ويجهز طلب طباعة لإرساله. تصميم يشبه بطاقات فهرس المكتبة.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=Reem+Kufi:wght@600&display=swap">
+<style>
+/* فهرس مكتبة: ترويسة، خدمات، بطاقات نماذج، طلب طباعة */
+:root{--bg:#f4f5f8;--card:#fff;--fg:#161d35;--muted:#565e78;--accent:#1f2a5c;--on:#fff;--stamp:#a87b1e;--line:#d3d7e3;
+--head:"Reem Kufi",Tahoma,sans-serif;--body:"IBM Plex Sans Arabic",Tahoma,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1224;--card:#171d36;--fg:#eceef6;--muted:#a4abc4;--accent:#e0b552;--on:#14182b;--stamp:#e0b552;--line:#2e365a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1224;--card:#171d36;--fg:#eceef6;--muted:#a4abc4;--accent:#e0b552;--on:#14182b;--stamp:#e0b552;--line:#2e365a;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.8 var(--body);direction:rtl}
+main{max-width:52rem;margin:auto;padding-block:24px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--head);margin:0;line-height:1.5}
+h1{font-size:2.4rem;color:var(--accent)} h2{font-size:1.5rem;margin:40px 0 12px}
+p{margin:6px 0} .muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:4px;padding:14px;min-width:0}
+input,textarea,select,button{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 12px;width:100%}
+button{cursor:pointer;width:auto;background:var(--accent);color:var(--on);border-color:var(--accent);font-weight:600}
+button.alt{background:transparent;color:var(--accent)}
+:focus-visible{outline:3px solid var(--stamp);outline-offset:2px}
+label{display:block;font-weight:600;margin-top:10px;min-width:0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:var(--card);border:1px dashed var(--stamp);border-radius:4px;padding:16px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+a{color:var(--accent)}
+</style>
+<main>
+<header>
+<svg viewBox="0 0 100 120" width="52" role="img" aria-label="شعار مداد"><path d="M50 4C50 4 12 52 12 78a38 38 0 0 0 76 0C88 52 50 4 50 4Z" style="fill:var(--accent)"/><path d="M50 50 64 76 50 96 36 76Z" fill="#c99a35"/></svg>
+<h1 id="name"></h1>
+<p><strong>شغلك مرتب من أول سطر</strong></p>
+<p>نماذج إدارية جاهزة، وخدمات طباعة واستنساخ وتنضيد.</p>
+<p>واتساب: <a href="https://wa.me/9647728354648" target="_blank" rel="noopener" dir="ltr">07728354648</a></p>
+<div class="row"><a href="#forms">النماذج</a> · <a href="#print">اطلب خدمة</a></div>
+</header>
+
+<h2>خدماتنا</h2>
+<div class="grid" id="services"></div>
+
+<h2 id="forms">النماذج الإدارية</h2>
+<input id="search" type="search" placeholder="ابحث عن نموذج، مثلاً: إجازة" aria-label="ابحث عن نموذج">
+<div class="grid" id="list" style="margin-top:12px"></div>
+<p id="none" class="muted" hidden>لا يوجد نموذج بهذا الاسم. جرّب كلمة أخرى.</p>
+
+<section id="editor" hidden>
+<h2 id="ftitle"></h2>
+<div class="grid">
+<label>إلى (المسؤول أو الجهة)<input id="to" placeholder="مدير القسم"></label>
+<label>الاسم الثلاثي<input id="who"></label>
+<label>العنوان الوظيفي<input id="job"></label>
+<label>التاريخ<input id="date" type="date"></label>
+</div>
+<label>التفاصيل أو السبب<textarea id="why" rows="2"></textarea></label>
+<pre id="out"></pre>
+<div class="row"><button id="copy">نسخ النص</button><span id="said" role="status"></span></div>
+<p class="muted">الصق النص في Word ثم اطبعه.</p>
+</section>
+
+<h2 id="print">اطلب خدمة</h2>
+<form id="order" class="card">
+<div class="grid">
+<label>اسمك<input id="oname" required></label>
+<label>الخدمة<select id="otype"></select></label>
+<label>عدد الصفحات<input id="pages" type="number" min="1" value="1" required></label>
+</div>
+<label>عدد النسخ<input id="copies" type="number" min="1" value="1" required></label>
+<label>اللون (للطباعة)<select id="color"><option>أسود وأبيض</option><option>ملوّن</option></select></label>
+<label>ملاحظات<textarea id="note" rows="2"></textarea></label>
+<div class="row"><button>تجهيز الطلب</button></div>
+<div id="result" hidden>
+<pre id="msg"></pre>
+<div class="row"><button type="button" class="alt" id="copy2">نسخ الطلب</button><a id="wa" target="_blank" rel="noopener">فتح واتساب</a><span id="said2" role="status"></span></div>
+<p id="nowa" class="muted">انسخ الطلب وأرسله إلى المكتبة مع ملفك.</p>
+</div>
+</form>
+</main>
+<script>
+// عدّل هنا: اسم المكتبة ورقم الواتساب بالصيغة الدولية، مثل 9647XXXXXXXXX
+const NAME="مكتبة مِداد", PHONE="9647728354648";
+const $=id=>document.getElementById(id);
+$("name").textContent=NAME;
+const services=[["الطباعة","طباعة الكتب والبحوث والتقارير"],["الاستنساخ","استنساخ المستمسكات والملازم"],["السحب الضوئي","تحويل الأوراق إلى ملفات PDF"],["التنضيد","كتابة النصوص المخطوطة على الحاسوب"],["السيرة الذاتية","إعداد وتنسيق السيرة الذاتية"],["التجليد","تجليد البحوث والملفات"]];
+services.forEach(([t,d])=>{const soon=t.includes("قريباً");$("services").insertAdjacentHTML("beforeend",`<div class="card"><h3>${t}</h3><p class="muted">${d}</p></div>`);if(!soon)$("otype").add(new Option(t))});
+const forms=[
+["طلب إجازة","يرجى التفضل بالموافقة على منحي إجازة"],
+["طلب تعيين","أرجو التفضل بالموافقة على تعييني لديكم"],
+["طلب نقل","يرجى التفضل بالموافقة على نقلي"],
+["طلب تأييد","يرجى التفضل بتزويدي بكتاب تأييد"],
+["استقالة","أرجو التفضل بقبول استقالتي من العمل"],
+["طلب سلفة","يرجى التفضل بالموافقة على منحي سلفة"]];
+let cur=0;
+forms.forEach(([t],i)=>{const c=document.createElement("div");c.className="card";c.innerHTML=`<h3>${t}</h3>`;const b=document.createElement("button");b.className="alt";b.textContent="املأ النموذج";b.onclick=()=>{cur=i;$("editor").hidden=false;draw();$("editor").scrollIntoView({behavior:"smooth"})};c.append(b);$("list").append(c)});
+function draw(){const [t,open]=forms[cur],v=(id,d)=>$(id).value.trim()||d;$("ftitle").textContent=t;
+$("out").textContent=`إلى / ${v("to","........")} المحترم\n\nم/ ${t}\n\nتحية طيبة...\n\n${open}، وذلك ${$("why").value.trim()?"للأسباب الآتية: "+$("why").value.trim():"للأسباب الآتية: ........"}\n\nمع فائق الشكر والتقدير.\n\nالاسم: ${v("who","........")}\nالعنوان الوظيفي: ${v("job","........")}\nالتاريخ: ${v("date","........").replaceAll("-","/")}\nالتوقيع:`}
+["to","who","job","date","why"].forEach(id=>$(id).addEventListener("input",draw));
+function copy(src,status){const select=()=>{getSelection().selectAllChildren($(src));$(status).textContent="حدد النص وانسخه يدوياً"};
+try{navigator.clipboard.writeText($(src).textContent).then(()=>$(status).textContent="تم النسخ",select)}catch(e){select()}}
+$("copy").onclick=()=>copy("out","said");$("copy2").onclick=()=>copy("msg","said2");
+$("search").oninput=e=>{const q=e.target.value.trim();let n=0;[...$("list").children].forEach((c,i)=>{c.hidden=!forms[i][0].includes(q);if(!c.hidden)n++});$("none").hidden=n>0};
+$("order").onsubmit=e=>{e.preventDefault();const m=`طلب جديد\nالاسم: ${$("oname").value}\nالخدمة: ${$("otype").value}\nالصفحات: ${$("pages").value}\nالنسخ: ${$("copies").value}\nاللون: ${$("color").value}\nملاحظات: ${$("note").value||"لا توجد"}`;
+$("msg").textContent=m;$("result").hidden=false;$("said2").textContent="";$("wa").hidden=!PHONE;$("wa").href="https://wa.me/"+PHONE+"?text="+encodeURIComponent(m);if(PHONE)$("nowa").textContent="أرفق ملفك داخل محادثة واتساب."};
+</script>
+</html>
