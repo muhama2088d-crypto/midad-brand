@@ -87,6 +87,8 @@ const $=id=>document.getElementById(id);
 $("name").textContent=NAME;
 const services=[["الطباعة","طباعة الكتب والبحوث والتقارير"],["الاستنساخ","استنساخ المستمسكات والملازم"],["السحب الضوئي","تحويل الأوراق إلى ملفات PDF"],["التنضيد","كتابة النصوص المخطوطة على الحاسوب"],["السيرة الذاتية","إعداد وتنسيق السيرة الذاتية"],["التجليد","تجليد البحوث والملفات"]];
 services.forEach(([t,d])=>{const soon=t.includes("قريباً");$("services").insertAdjacentHTML("beforeend",`<div class="card"><h3>${t}</h3><p class="muted">${d}</p></div>`);if(!soon)$("otype").add(new Option(t))});
+[...$("services").children].forEach((c,i)=>{const b=document.createElement("button");b.textContent="اطلب هالخدمة";b.onclick=()=>{$("otype").value=services[i][0];$("order").scrollIntoView({behavior:"smooth"});$("oname").focus({preventScroll:true})};c.append(b)});
+$("otype").add(new Option("خدمة أخرى (اكتبها بالملاحظات)"));
 const forms=[
 ["طلب إجازة","يرجى التفضل بالموافقة على منحي إجازة"],
 ["طلب تعيين","أرجو التفضل بالموافقة على تعييني لديكم"],
