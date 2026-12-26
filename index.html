@@ -90,7 +90,7 @@ a{color:var(--accent)}
 const NAME="مكتبة مِداد", PHONE="9647728354648";
 const $=id=>document.getElementById(id);
 $("name").textContent=NAME;
-const services=[["الطباعة","طباعة الكتب والبحوث والتقارير"],["الاستنساخ","استنساخ المستمسكات والملازم"],["السحب الضوئي","تحويل الأوراق إلى ملفات PDF"],["التنضيد","كتابة النصوص المخطوطة على الحاسوب"],["السيرة الذاتية","إعداد وتنسيق السيرة الذاتية"],["التجليد","تجليد البحوث والملفات"]];
+const services=[["الطباعة","طباعة الكتب والبحوث والتقارير"],["الاستنساخ","استنساخ المستمسكات والملازم"],["السحب الضوئي","تحويل الأوراق إلى ملفات PDF"],["التنضيد","كتابة النصوص المخطوطة على الحاسوب"],["تنضيد الأسئلة","أسئلة امتحانية مرتبة وجاهزة للطبع"],["تنضيد الملازم","كتابة وتنسيق الملازم الدراسية"],["الجداول","جميع أنواع الجداول: دروس، درجات، حسابات وغيرها"],["السيرة الذاتية","إعداد وتنسيق السيرة الذاتية"],["التجليد","تجليد البحوث والملفات"]];
 services.forEach(([t,d])=>{const soon=t.includes("قريباً");$("services").insertAdjacentHTML("beforeend",`<div class="card"><h3>${t}</h3><p class="muted">${d}</p></div>`)});
 [...services.map(x=>x[0]),"خدمة أخرى (اكتبها بالملاحظات)"].forEach(t=>{const l=document.createElement("label"),x=document.createElement("input");x.type="checkbox";x.value=t;x.onchange=()=>{$("need").hidden=true;$("result").hidden=true};l.append(x,t);$("picks").append(l)});
 [...$("services").children].forEach((c,i)=>{const b=document.createElement("button"),x=$("picks").querySelectorAll("input")[i];b.textContent="أضف للطلب";b.onclick=()=>{x.checked=true;$("need").hidden=true;$("result").hidden=true;b.textContent="انضافت ✓"};x.addEventListener("change",()=>b.textContent=x.checked?"انضافت ✓":"أضف للطلب");c.append(b)});
