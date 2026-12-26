@@ -2,7 +2,11 @@
 <html lang="ar" dir="rtl">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<style>body{margin:0}[hidden]{display:none!important}</style>
+<style>body{margin:0}[hidden]{display:none!important}fieldset{border:1px solid var(--line);border-radius:6px;display:flex;flex-wrap:wrap;gap:4px 16px;margin:0}
+fieldset label{margin:0;display:flex;gap:6px;align-items:center}
+fieldset input{width:auto}
+#need{color:var(--stamp)}
+</style>
 <title>مكتبة مداد</title>
 <meta name="claude:search" content="مكتبة خدمات إدارية وطباعة بالعربية. يبحث الزائر في نماذج الطلبات ويملؤها وينسخها، ويجهز طلب طباعة لإرساله. تصميم يشبه بطاقات فهرس المكتبة.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -64,9 +68,10 @@ a{color:var(--accent)}
 
 <h2 id="print">اطلب خدمة</h2>
 <form id="order" class="card">
+<fieldset id="picks"><legend>اختار الخدمات (تكدر تختار أكثر من وحدة)</legend></fieldset>
+<p id="need" role="alert" hidden>اختار خدمة وحدة على الأقل.</p>
 <div class="grid">
 <label>اسمك<input id="oname" required></label>
-<label>الخدمة<select id="otype"></select></label>
 <label>عدد الصفحات<input id="pages" type="number" min="1" value="1" required></label>
 </div>
 <label>عدد النسخ<input id="copies" type="number" min="1" value="1" required></label>
@@ -86,9 +91,9 @@ const NAME="مكتبة مِداد", PHONE="9647728354648";
 const $=id=>document.getElementById(id);
 $("name").textContent=NAME;
 const services=[["الطباعة","طباعة الكتب والبحوث والتقارير"],["الاستنساخ","استنساخ المستمسكات والملازم"],["السحب الضوئي","تحويل الأوراق إلى ملفات PDF"],["التنضيد","كتابة النصوص المخطوطة على الحاسوب"],["السيرة الذاتية","إعداد وتنسيق السيرة الذاتية"],["التجليد","تجليد البحوث والملفات"]];
-services.forEach(([t,d])=>{const soon=t.includes("قريباً");$("services").insertAdjacentHTML("beforeend",`<div class="card"><h3>${t}</h3><p class="muted">${d}</p></div>`);if(!soon)$("otype").add(new Option(t))});
-[...$("services").children].forEach((c,i)=>{const b=document.createElement("button");b.textContent="اطلب هالخدمة";b.onclick=()=>{$("otype").value=services[i][0];$("order").scrollIntoView({behavior:"smooth"});$("oname").focus({preventScroll:true})};c.append(b)});
-$("otype").add(new Option("خدمة أخرى (اكتبها بالملاحظات)"));
+services.forEach(([t,d])=>{const soon=t.includes("قريباً");$("services").insertAdjacentHTML("beforeend",`<div class="card"><h3>${t}</h3><p class="muted">${d}</p></div>`)});
+[...services.map(x=>x[0]),"خدمة أخرى (اكتبها بالملاحظات)"].forEach(t=>{const l=document.createElement("label"),x=document.createElement("input");x.type="checkbox";x.value=t;x.onchange=()=>{$("need").hidden=true;$("result").hidden=true};l.append(x,t);$("picks").append(l)});
+[...$("services").children].forEach((c,i)=>{const b=document.createElement("button"),x=$("picks").querySelectorAll("input")[i];b.textContent="أضف للطلب";b.onclick=()=>{x.checked=true;$("need").hidden=true;$("result").hidden=true;b.textContent="انضافت ✓"};x.addEventListener("change",()=>b.textContent=x.checked?"انضافت ✓":"أضف للطلب");c.append(b)});
 const forms=[
 ["طلب إجازة","يرجى التفضل بالموافقة على منحي إجازة"],
 ["طلب تعيين","أرجو التفضل بالموافقة على تعييني لديكم"],
@@ -105,7 +110,7 @@ function copy(src,status){const select=()=>{getSelection().selectAllChildren($(s
 try{navigator.clipboard.writeText($(src).textContent).then(()=>$(status).textContent="تم النسخ",select)}catch(e){select()}}
 $("copy").onclick=()=>copy("out","said");$("copy2").onclick=()=>copy("msg","said2");
 $("search").oninput=e=>{const q=e.target.value.trim();let n=0;[...$("list").children].forEach((c,i)=>{c.hidden=!forms[i][0].includes(q);if(!c.hidden)n++});$("none").hidden=n>0};
-$("order").onsubmit=e=>{e.preventDefault();const m=`طلب جديد\nالاسم: ${$("oname").value}\nالخدمة: ${$("otype").value}\nالصفحات: ${$("pages").value}\nالنسخ: ${$("copies").value}\nاللون: ${$("color").value}\nملاحظات: ${$("note").value||"لا توجد"}`;
+$("order").onsubmit=e=>{e.preventDefault();const picked=[...$("picks").querySelectorAll("input:checked")].map(x=>x.value);$("need").hidden=picked.length>0;if(!picked.length){$("result").hidden=true;return}const m=`طلب جديد\nالاسم: ${$("oname").value}\nالخدمات: ${picked.join("، ")}\nالصفحات: ${$("pages").value}\nالنسخ: ${$("copies").value}\nاللون: ${$("color").value}\nملاحظات: ${$("note").value||"لا توجد"}`;
 $("msg").textContent=m;$("result").hidden=false;$("said2").textContent="";$("wa").hidden=!PHONE;$("wa").href="https://wa.me/"+PHONE+"?text="+encodeURIComponent(m);if(PHONE)$("nowa").textContent="أرفق ملفك داخل محادثة واتساب."};
 </script>
 </html>
