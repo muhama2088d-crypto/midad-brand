@@ -71,6 +71,7 @@ header{text-align:center}header .row{justify-content:center}header img{width:180
 <p id="need" role="alert" hidden>اختار خدمة وحدة على الأقل.</p>
 <div class="grid">
 <label>اسمك<input id="oname" required></label>
+<label>رقم هاتفك<input id="ophone" type="tel" inputmode="tel" minlength="10" maxlength="15" required></label>
 <label>عدد الصفحات<input id="pages" type="number" min="1" value="1" required></label>
 </div>
 <label>عدد النسخ<input id="copies" type="number" min="1" value="1" required></label>
@@ -78,6 +79,7 @@ header{text-align:center}header .row{justify-content:center}header img{width:180
 <label>الوجه (للطباعة)<select id="sides"><option>وجه واحد</option><option>وجهين</option></select></label>
 <label>نوع التجليد<select id="bind"><option>بدون تجليد</option><option>تجليد سلك</option><option>تجليد كعب</option><option>تجليد فني (هارد)</option></select></label>
 <label>ملاحظات<textarea id="note" rows="2"></textarea></label>
+<p class="muted">نحفظ اسمك ورقمك وتفاصيل طلبك حتى نتابعه وياك.</p>
 <div class="row"><button>تجهيز الطلب</button></div>
 <div id="result" hidden>
 <pre id="msg"></pre>
@@ -112,7 +114,11 @@ function copy(src,status){const select=()=>{getSelection().selectAllChildren($(s
 try{navigator.clipboard.writeText($(src).textContent).then(()=>$(status).textContent="تم النسخ",select)}catch(e){select()}}
 $("copy").onclick=()=>copy("out","said");$("copy2").onclick=()=>copy("msg","said2");
 $("search").oninput=e=>{const q=e.target.value.trim();let n=0;[...$("list").children].forEach((c,i)=>{c.hidden=!forms[i][0].includes(q);if(!c.hidden)n++});$("none").hidden=n>0};
-$("order").onsubmit=e=>{e.preventDefault();const picked=[...$("picks").querySelectorAll("input:checked")].map(x=>x.value);$("need").hidden=picked.length>0;if(!picked.length){$("result").hidden=true;return}const m=`طلب جديد\nالاسم: ${$("oname").value}\nالخدمات: ${picked.join("، ")}\nالصفحات: ${$("pages").value}\nالنسخ: ${$("copies").value}\nاللون: ${$("color").value}\nالوجه: ${$("sides").value}\nالتجليد: ${$("bind").value}\nملاحظات: ${$("note").value||"لا توجد"}`;
-$("msg").textContent=m;$("wa").href="https://wa.me/9647766887736?text="+encodeURIComponent(m);$("result").hidden=false;$("said2").textContent="";};
+let order=null;
+const save=()=>{if(!order)return;fetch("https://script.google.com/macros/s/AKfycbxt9B0KypvAm-TWzH7KDnnbP3ttMCSdAhKn1bKwT0_zJiyhIe6oz9ADJnFb0LomQqz5/exec",{method:"POST",mode:"no-cors",keepalive:true,body:new URLSearchParams(order)}).catch(()=>{});order=null};
+$("wa").addEventListener("click",save);$("copy2").addEventListener("click",save);
+$("order").addEventListener("input",()=>{$("result").hidden=true});
+$("order").onsubmit=e=>{e.preventDefault();const picked=[...$("picks").querySelectorAll("input:checked")].map(x=>x.value);$("need").hidden=picked.length>0;if(!picked.length){$("result").hidden=true;return}const m=`طلب جديد\nالاسم: ${$("oname").value}\nالهاتف: ${$("ophone").value}\nالخدمات: ${picked.join("، ")}\nالصفحات: ${$("pages").value}\nالنسخ: ${$("copies").value}\nاللون: ${$("color").value}\nالوجه: ${$("sides").value}\nالتجليد: ${$("bind").value}\nملاحظات: ${$("note").value||"لا توجد"}`;
+order={name:$("oname").value,phone:$("ophone").value,services:picked.join("، "),details:`الصفحات: ${$("pages").value}، النسخ: ${$("copies").value}، ${$("color").value}، ${$("sides").value}، ${$("bind").value}`,note:$("note").value};$("msg").textContent=m;$("wa").href="https://wa.me/9647766887736?text="+encodeURIComponent(m);$("result").hidden=false;$("said2").textContent="";};
 </script>
 </html>
