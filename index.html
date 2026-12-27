@@ -81,8 +81,8 @@ header{text-align:center}header .row{justify-content:center}header img{width:180
 <div class="row"><button>تجهيز الطلب</button></div>
 <div id="result" hidden>
 <pre id="msg"></pre>
-<div class="row"><a id="wa" href="https://wa.me/message/HZXPV7OSCEFSK1" target="_blank" rel="noopener">نسخ الطلب وفتح واتساب</a><button type="button" class="alt" id="copy2">نسخ الطلب فقط</button><span id="said2" role="status"></span></div>
-<p class="muted">بعد ما تنفتح المحادثة: اضغط مطولاً بخانة الكتابة، اختار «لصق»، ثم أرسل، وأرفق ملفك.</p>
+<div class="row"><a id="wa" href="https://wa.me/message/HZXPV7OSCEFSK1" target="_blank" rel="noopener">إرسال الطلب بالواتساب</a><button type="button" class="alt" id="copy2">نسخ الطلب فقط</button><span id="said2" role="status"></span></div>
+<p class="muted">تنفتح المحادثة والطلب مكتوب: اضغط إرسال، ثم أرفق ملفك.</p>
 </div>
 </form>
 <p class="muted" style="text-align:center;margin-top:32px">© 2026 مكتبة مِداد، جميع الحقوق محفوظة</p>
@@ -110,9 +110,9 @@ $("out").textContent=`إلى / ${v("to","........")} المحترم\n\nم/ ${t}\
 ["to","who","job","date","why"].forEach(id=>$(id).addEventListener("input",draw));
 function copy(src,status){const select=()=>{getSelection().selectAllChildren($(src));$(status).textContent="حدد النص وانسخه يدوياً"};
 try{navigator.clipboard.writeText($(src).textContent).then(()=>$(status).textContent="تم النسخ",select)}catch(e){select()}}
-$("copy").onclick=()=>copy("out","said");$("copy2").onclick=()=>copy("msg","said2");$("wa").onclick=()=>copy("msg","said2");
+$("copy").onclick=()=>copy("out","said");$("copy2").onclick=()=>copy("msg","said2");
 $("search").oninput=e=>{const q=e.target.value.trim();let n=0;[...$("list").children].forEach((c,i)=>{c.hidden=!forms[i][0].includes(q);if(!c.hidden)n++});$("none").hidden=n>0};
 $("order").onsubmit=e=>{e.preventDefault();const picked=[...$("picks").querySelectorAll("input:checked")].map(x=>x.value);$("need").hidden=picked.length>0;if(!picked.length){$("result").hidden=true;return}const m=`طلب جديد\nالاسم: ${$("oname").value}\nالخدمات: ${picked.join("، ")}\nالصفحات: ${$("pages").value}\nالنسخ: ${$("copies").value}\nاللون: ${$("color").value}\nالوجه: ${$("sides").value}\nالتجليد: ${$("bind").value}\nملاحظات: ${$("note").value||"لا توجد"}`;
-$("msg").textContent=m;$("result").hidden=false;$("said2").textContent="";};
+$("msg").textContent=m;$("wa").href="https://wa.me/9647766887736?text="+encodeURIComponent(m);$("result").hidden=false;$("said2").textContent="";};
 </script>
 </html>
